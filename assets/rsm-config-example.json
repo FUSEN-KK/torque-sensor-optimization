@@ -1,0 +1,25 @@
+{
+  "variables": [
+    {"name": "b", "low": 7.0, "base": 8.0, "high": 9.0},
+    {"name": "t", "low": 3.8, "base": 4.4, "high": 5.0},
+    {"name": "L", "low": 8.0, "base": 9.0, "high": 10.0},
+    {"name": "ri", "low": 0.6, "base": 0.8, "high": 1.0}
+  ],
+  "holdout_count": 8,
+  "seed": 812,
+  "objectives": {"Kz_kNm_rad": "max", "S_uE_Nm": "max"},
+  "responses": {
+    "Kz_kNm_rad": {"metric": "relative_pct", "limit": 3, "required": true},
+    "S_uE_Nm": {"metric": "relative_pct", "limit": 3, "required": true},
+    "stress_MPa": {"metric": "relative_pct", "limit": 5, "required": true},
+    "inner_MPa": {"metric": "relative_pct", "limit": 5, "required": false},
+    "outer_MPa": {"metric": "relative_pct", "limit": 5, "required": false},
+    "mount_MPa": {"metric": "relative_pct", "limit": 5, "required": false}
+  },
+  "constraints": [
+    {"response": "stress_MPa", "sense": "<=", "limit": 400.0}
+  ],
+  "domain": "pool",
+  "population": 128,
+  "generations": 120
+}

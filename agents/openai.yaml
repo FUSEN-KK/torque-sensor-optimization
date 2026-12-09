@@ -1,0 +1,3 @@
+interface:
+  display_name: "扭矩传感器仿真优化"
+  short_description: "用 SOLIDWORKS 与 Ansys 求解、优化并验证扭矩传感器梁尺寸"

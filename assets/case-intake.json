@@ -1,0 +1,13 @@
+{
+  "project": "",
+  "mode": "batch",
+  "source": {"cad": null, "workbench_project": null, "cad_configuration": null, "version_source": null},
+  "output_root": null,
+  "topology": {"beam_count": null, "symmetry": null, "measured_dimensions_mm": {}, "protected_interfaces": [], "cad_drivers": []},
+  "axis": {"origin_mm": null, "positive_z_unit_vector": null, "output_interface": null, "support_interfaces": []},
+  "material": {"name": null, "E_GPa": null, "nu": null, "yield_MPa": null, "source": null},
+  "loads": {"working_Mz_Nm": null, "full_scale_Mz_Nm": null, "proof_Mz_Nm": null, "service_loads_at_reference": null},
+  "gauges": {"grid_footprints": null, "backing_footprint": null, "bridge_arm_signs": null, "GF": null, "placement_mm": null, "angle_error_deg": null},
+  "requirements": {"min_Kz_kNm_rad": null, "min_S_uE_Nm": null, "stress_allowable_MPa": null, "max_crosstalk_percent_FS": null, "min_wall_mm": null, "min_cutter_radius_mm": null, "dimensional_tolerances_mm": null},
+  "assumptions": []
+}

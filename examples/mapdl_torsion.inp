@@ -1,0 +1,90 @@
+/CLEAR,NOSTART
+/TITLE,Portable torsion solver check
+/PREP7
+! Units: N, mm, MPa. Solid circular bar, positive moment about Z.
+rad=6
+barlen=60
+emod=200000
+pratio=0.30
+torque=1000
+ET,1,187
+MP,EX,1,emod
+MP,PRXY,1,pratio
+CYLIND,0,rad,0,barlen,0,360
+MSHKEY,0
+MSHAPE,1,3D
+ESIZE,2.0
+VMESH,ALL
+*GET,element_count,ELEM,0,COUNT
+SELTOL,1e-6
+NSEL,S,LOC,Z,0
+D,ALL,ALL,0
+CM,CLAMP_NODES,NODE
+NSEL,S,LOC,Z,barlen
+CM,LOAD_NODES,NODE
+*GET,top_count,NODE,0,COUNT
+xcenter=0
+ycenter=0
+current=0
+*DO,index,1,top_count
+  current=NDNEXT(current)
+  xcenter=xcenter+NX(current)
+  ycenter=ycenter+NY(current)
+*ENDDO
+xcenter=xcenter/top_count
+ycenter=ycenter/top_count
+radius_sq=0
+current=0
+*DO,index,1,top_count
+  current=NDNEXT(current)
+  xoffset=NX(current)-xcenter
+  yoffset=NY(current)-ycenter
+  radius_sq=radius_sq+xoffset*xoffset+yoffset*yoffset
+*ENDDO
+! Tangential nodal loads sum to zero net force and exactly torque.
+force_gain=torque/radius_sq
+current=0
+*DO,index,1,top_count
+  current=NDNEXT(current)
+  loadx=-(NY(current)-ycenter)*force_gain
+  loady=(NX(current)-xcenter)*force_gain
+  F,current,FX,loadx
+  F,current,FY,loady
+*ENDDO
+ALLSEL,ALL
+FINISH
+/SOLU
+ANTYPE,STATIC
+OUTRES,ALL,LAST
+SOLVE
+FINISH
+/POST1
+SET,LAST
+CMSEL,S,LOAD_NODES
+cross_disp=0
+current=0
+! Fit tangential motion on the end face, independent of net translation.
+*DO,index,1,top_count
+  current=NDNEXT(current)
+  xoffset=NX(current)-xcenter
+  yoffset=NY(current)-ycenter
+  cross_disp=cross_disp+xoffset*UY(current)-yoffset*UX(current)
+*ENDDO
+theta_torsion=cross_disp/radius_sq
+CMSEL,S,CLAMP_NODES
+*GET,root_count,NODE,0,COUNT
+react_mz=0
+current=0
+*DO,index,1,root_count
+  current=NDNEXT(current)
+  *GET,react_x,NODE,current,RF,FX
+  *GET,react_y,NODE,current,RF,FY
+  react_mz=react_mz+NX(current)*react_y-NY(current)*react_x
+*ENDDO
+*CFOPEN,torsion_result,csv
+*VWRITE,element_count,top_count,theta_torsion,react_mz
+(F10.0,',',F10.0,',',E24.14,',',E24.14)
+*CFCLOS
+ALLSEL,ALL
+FINISH
+/EXIT,NOSAVE
